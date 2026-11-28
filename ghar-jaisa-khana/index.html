@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Ghar Jaisa Khana — Home Style Indian Food</title>
+<style>
+  :root{
+    --green:#0c831f;
+    --green-dk:#096a18;
+    --green-lt:#eaf7ec;
+    --yellow:#ffd60a;
+    --yellow-dk:#e6be00;
+    --bg:#f6f7f8;
+    --ink:#1b1b1b;
+    --muted:#7c7c7c;
+    --line:#ececec;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    background:var(--bg);color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+  }
+  button{font-family:inherit}
+
+  /* ================= HEADER ================= */
+  header{
+    position:sticky;top:0;z-index:60;background:#fff;
+    box-shadow:0 1px 10px rgba(0,0,0,.08);
+    border-bottom:3px solid var(--yellow);
+  }
+  .header-in{
+    max-width:1200px;margin:0 auto;padding:10px 14px;
+    display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  }
+  .logo{display:flex;align-items:center;gap:9px;cursor:pointer}
+  .logo .mark{
+    width:38px;height:38px;border-radius:11px;background:var(--green);
+    color:var(--yellow);display:grid;place-items:center;font-size:20px;
+    box-shadow:0 3px 10px rgba(12,131,31,.35);
+  }
+  .logo .txt{line-height:1.05}
+  .logo .txt b{display:block;font-size:16px;letter-spacing:.2px}
+  .logo .txt b .g{color:var(--green)}
+  .logo .txt span{font-size:10px;color:var(--muted);letter-spacing:.6px;text-transform:uppercase}
+
+  .search{
+    flex:1 1 240px;display:flex;align-items:center;gap:8px;
+    background:#f2f3f5;border:1px solid var(--line);
+    border-radius:11px;padding:9px 12px;transition:.2s;
+  }
+  .search:focus-within{background:#fff;border-color:var(--green);box-shadow:0 0 0 3px rgba(12,131,31,.12)}
+  .search span{font-size:15px;color:var(--muted)}
+  .search input{
+    border:0;background:transparent;outline:none;width:100%;
+    font-size:14px;color:var(--ink);
+  }
+
+  .cart-btn{
+    display:flex;align-items:center;gap:9px;border:0;cursor:pointer;
+    background:var(--green);color:#fff;border-radius:11px;
+    padding:10px 15px;font-weight:800;font-size:14px;
+    transition:.18s;box-shadow:0 3px 10px rgba(12,131,31,.28);
+    white-space:nowrap;
+  }
+  .cart-btn:hover{background:var(--green-dk);transform:translateY(-1px)}
+  .cart-btn .badge{
+    background:var(--yellow);color:#1b1b1b;border-radius:999px;
+    padding:1px 8px;font-size:12px;font-weight:900;display:none;
+  }
+
+  /* ================= CHIPS ================= */
+  .chips{
+    max-width:1200px;margin:0 auto;padding:14px 14px 2px;
+    display:flex;gap:9px;overflow-x:auto;scrollbar-width:none;
+  }
+  .chips::-webkit-scrollbar{display:none}
+  .chip{
+    border:1px solid var(--line);background:#fff;color:#444;
+    border-radius:999px;padding:8px 16px;font-size:13px;font-weight:700;
+    cursor:pointer;white-space:nowrap;transition:.18s;
+  }
+  .chip:hover{border-color:var(--green);color:var(--green)}
+  .chip.active{
+    background:var(--green);border-color:var(--green);color:#fff;
+    box-shadow:0 3px 10px rgba(12,131,31,.3);
+  }
+
+  /* ================= GRID ================= */
+  main{max-width:1200px;margin:0 auto;padding:14px}
+  .sec-title{
+    display:flex;align-items:center;justify-content:space-between;
+    margin:4px 2px 12px;font-size:15px;font-weight:800;
+  }
+  .sec-title small{color:var(--muted);font-weight:600;font-size:12px}
+
+  .grid{
+    display:grid;gap:13px;
+    grid-template-columns:repeat(auto-fill,minmax(152px,1fr));
+  }
+  .card{
+    background:#fff;border:1px solid var(--line);border-radius:15px;
+    padding:10px;display:flex;flex-direction:column;
+    box-shadow:0 1px 6px rgba(0,0,0,.05);transition:.18s;
+  }
+  .card:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,0,0,.09)}
+  .card img{
+    width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:11px;
+    background:#eef1ee;display:block;
+  }
+  .card h3{font-size:13.5px;margin:9px 0 3px;line-height:1.25;font-weight:800}
+  .card p{
+    font-size:11px;color:var(--muted);margin:0 0 9px;line-height:1.35;
+    height:30px;overflow:hidden;display:-webkit-box;
+    -webkit-line-clamp:2;-webkit-box-orient:vertical;
+  }
+  .card .row{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:auto}
+  .price{font-weight:900;font-size:15px}
+  .btn-add{
+    border:1px solid var(--green);background:var(--green-lt);color:var(--green);
+    border-radius:9px;padding:7px 16px;font-weight:900;font-size:12px;
+    cursor:pointer;letter-spacing:.5px;transition:.15s;
+  }
+  .btn-add:hover{background:var(--green);color:#fff}
+  .stepper{
+    display:flex;align-items:center;background:var(--green);
+    border-radius:9px;color:#fff;overflow:hidden;
+  }
+  .stepper button{
+    border:0;background:transparent;color:#fff;font-size:16px;font-weight:800;
+    width:27px;height:29px;cursor:pointer;line-height:1;
+  }
+  .stepper button:hover{background:rgba(255,255,255,.18)}
+  .stepper span{min-width:20px;text-align:center;font-size:13px;font-weight:800}
+  .empty{padding:50px 10px;text-align:center;color:var(--muted);font-size:14px;grid-column:1/-1}
+
+  /* ================= DRAWER ================= */
+  .overlay{
+    position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:90;
+    opacity:0;pointer-events:none;transition:opacity .28s;
+  }
+  .overlay.show{opacity:1;pointer-events:auto}
+
+  .drawer{
+    position:fixed;top:0;right:0;height:100%;width:380px;max-width:90vw;
+    background:#fff;z-index:100;display:flex;flex-direction:column;
+    transform:translateX(105%);transition:transform .3s cubic-bezier(.4,0,.2,1);
+    box-shadow:-6px 0 26px rgba(0,0,0,.18);
+  }
+  .drawer.open{transform:translateX(0)}
+  .drawer-head{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:15px 16px;border-bottom:1px solid var(--line);
+    background:var(--green);color:#fff;
+  }
+  .drawer-head h2{margin:0;font-size:16px;font-weight:800}
+  .close{
+    border:0;background:rgba(255,255,255,.2);color:#fff;width:30px;height:30px;
+    border-radius:50%;font-size:14px;cursor:pointer;line-height:1;
+  }
+  .close:hover{background:rgba(255,255,255,.35)}
+  .drawer-body{flex:1;overflow-y:auto;padding:12px 14px}
+  .c-item{
+    display:flex;align-items:center;gap:10px;padding:10px 0;
+    border-bottom:1px dashed var(--line);
+  }
+  .c-item img{width:48px;height:48px;object-fit:cover;border-radius:9px;flex:none}
+  .c-info{flex:1;min-width:0}
+  .c-name{font-size:13px;font-weight:700;line-height:1.25}
+  .c-price{font-size:12px;color:var(--muted);margin-top:3px}
+  .c-price b{color:var(--green);font-size:13px}
+
+  .drawer-foot{
+    border-top:1px solid var(--line);padding:14px 16px 18px;background:#fff;
+  }
+  .tot-row{
+    display:flex;align-items:center;justify-content:space-between;
+    font-size:15px;font-weight:800;margin-bottom:12px;
+  }
+  .tot-row b{font-size:18px;color:var(--green)}
+  .btn-checkout{
+    width:100%;border:0;border-radius:12px;padding:14px;cursor:pointer;
+    background:var(--green);color:#fff;font-size:15px;font-weight:900;
+    letter-spacing:.4px;transition:.18s;box-shadow:0 4px 14px rgba(12,131,31,.3);
+  }
+  .btn-checkout:hover{background:var(--green-dk)}
+  .btn-checkout:disabled{background:#c9cdc9;box-shadow:none;cursor:not-allowed}
+  .cart-empty{text-align:center;color:var(--muted);padding:60px 10px;font-size:14px}
+  .cart-empty div{font-size:42px;margin-bottom:10px}
+
+  .success{text-align:center;padding:44px 14px}
+  .success .tick{
+    width:76px;height:76px;border-radius:50%;background:var(--green);color:#fff;
+    display:grid;place-items:center;font-size:38px;margin:0 auto 18px;
+    box-shadow:0 8px 22px rgba(12,131,31,.35);animation:pop .35s ease;
+  }
+  @keyframes pop{0%{transform:scale(.4);opacity:0}100%{transform:scale(1);opacity:1}}
+  .success h3{margin:0 0 8px;font-size:20px;color:var(--green)}
+  .success p{margin:5px 0;font-size:13px;color:var(--muted);line-height:1.5}
+  .success .amt{font-size:16px;color:var(--ink);font-weight:800;margin:12px 0 22px}
+  .btn-primary{
+    border:0;border-radius:11px;padding:12px 24px;cursor:pointer;
+    background:var(--yellow);color:#1b1b1b;font-weight:900;font-size:14px;
+    box-shadow:0 4px 14px rgba(230,190,0,.4);
+  }
+  .btn-primary:hover{background:var(--yellow-dk)}
+
+  /* ================= TOAST ================= */
+  .toast{
+    position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);
+    background:#1b1b1b;color:#fff;padding:11px 20px;border-radius:999px;
+    font-size:13px;font-weight:700;z-index:200;opacity:0;pointer-events:none;
+    transition:.28s;white-space:nowrap;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  /* ================= MOBILE ================= */
+  @media (max-width:640px){
+    .header-in{padding:9px 12px;gap:9px}
+    .search{order:3;flex:1 1 100%}
+    .logo .txt b{font-size:14px}
+    .logo .txt span{font-size:9px}
+    .cart-btn{padding:9px 12px;font-size:13px;margin-left:auto}
+    .grid{grid-template-columns:repeat(2,1fr);gap:11px}
+    main{padding:12px}
+    .card h3{font-size:12.5px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-in">
+    <div class="logo">
+      <div class="mark">🍲</div>
+      <div class="txt">
+        <b><span class="g">Ghar</span> Jaisa Khana</b>
+        <span>Home Style Indian Food</span>
+      </div>
+    </div>
+
+    <label class="search">
+      <span>🔍</span>
+      <input id="search" type="text" placeholder="Search thali, dal, roti, sweets..." />
+    </label>
+
+    <button class="cart-btn" id="cartBtn">
+      🛒 Cart <span class="badge" id="cartCount">0</span>
+    </button>
+  </div>
+</header>
+
+<div class="chips" id="chips">
+  <button class="chip active" data-cat="All">All</button>
+  <button class="chip" data-cat="Thali">Thali</button>
+  <button class="chip" data-cat="Sabzi">Sabzi</button>
+  <button class="chip" data-cat="Dal">Dal</button>
+  <button class="chip" data-cat="Roti">Roti</button>
+  <button class="chip" data-cat="Rice">Rice</button>
+  <button class="chip" data-cat="Snacks">Snacks</button>
+  <button class="chip" data-cat="Sweets">Sweets</button>
+</div>
+
+<main>
+  <div class="sec-title">
+    <div id="secTitle">Ghar jaisa khana, ghar jaisa daam</div>
+    <small id="secCount"></small>
+  </div>
+  <div class="grid" id="grid"></div>
+</main>
+
+<div class="overlay" id="overlay"></div>
+
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-head">
+    <h2>My Cart</h2>
+    <button class="close" id="closeCart" aria-label="Close">✕</button>
+  </div>
+  <div class="drawer-body" id="cartBody"></div>
+  <div class="drawer-foot" id="cartFoot"></div>
+</aside>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================= DATA ================= */
+const PRODUCTS = [
+  { id:1,  name:"Ghar Jaisa Veg Thali", category:"Thali",  price:99,
+    desc:"Dal, 2 sabzi, 3 roti, rice, salad & achar",
+    image:"https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=800&q=80" },
+  { id:2,  name:"Paneer Butter Masala", category:"Sabzi",  price:149,
+    desc:"Creamy tomato gravy with soft paneer cubes",
+    image:"https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=800&q=80" },
+  { id:3,  name:"Aloo Gobhi Sabzi", category:"Sabzi",  price:79,
+    desc:"Ghar style dry aloo gobhi with mild masala",
+    image:"https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=800&q=80" },
+  { id:4,  name:"Dal Tadka", category:"Dal",  price:69,
+    desc:"Yellow dal with ghee & jeera tadka",
+    image:"https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=800&q=80" },
+  { id:5,  name:"Rajma Masala", category:"Dal",  price:79,
+    desc:"Slow cooked rajma in onion tomato masala",
+    image:"https://images.unsplash.com/photo-1596797038530-2c107229654b?auto=format&fit=crop&w=800&q=80" },
+  { id:6,  name:"Tawa Roti (5 pcs)", category:"Roti",  price:25,
+    desc:"Soft whole wheat rotis, freshly tawa made",
+    image:"https://images.unsplash.com/photo-1596560548464-f010549b84d7?auto=format&fit=crop&w=800&q=80" },
+  { id:7,  name:"Butter Naan", category:"Roti",  price:35,
+    desc:"Fluffy naan brushed with white butter",
+    image:"https://images.unsplash.com/photo-1610057099443-fde8c4d50f91?auto=format&fit=crop&w=800&q=80" },
+  { id:8,  name:"Jeera Rice", category:"Rice",  price:59,
+    desc:"Basmati rice tossed with jeera & ghee",
+    image:"https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=800&q=80" },
+  { id:9,  name:"Veg Biryani", category:"Rice",  price:129,
+    desc:"Aromatic dum biryani with raita & mirchi ka salan",
+    image:"https://images.unsplash.com/photo-1567337710282-00832b415979?auto=format&fit=crop&w=800&q=80" },
+  { id:10, name:"Samosa (2 pcs)", category:"Snacks",  price:20,
+    desc:"Crispy samosa with aloo masala filling",
+    image:"https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=800&q=80" },
+  { id:11, name:"Paneer Pakora", category:"Snacks",  price:49,
+    desc:"Besan fried paneer pakoras with chutney",
+    image:"https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=800&q=80" },
+  { id:12, name:"Gulab Jamun (4 pcs)", category:"Sweets",  price:49,
+    desc:"Warm gulab jamun dipped in sugar syrup",
+    image:"https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=800&q=80" }
+];
+
+const FALLBACK_IMG = "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80";
+
+/* ================= STATE ================= */
+const state = { cart:{}, filter:"All", q:"", placed:null };
+
+/* ================= DOM ================= */
+const gridEl    = document.getElementById('grid');
+const chipsEl   = document.getElementById('chips');
+const searchEl  = document.getElementById('search');
+const drawer    = document.getElementById('drawer');
+const overlay   = document.getElementById('overlay');
+const cartBody  = document.getElementById('cartBody');
+const cartFoot  = document.getElementById('cartFoot');
+const cartBtn   = document.getElementById('cartBtn');
+const cartCount = document.getElementById('cartCount');
+const closeCart = document.getElementById('closeCart');
+const toastEl   = document.getElementById('toast');
+const secCount  = document.getElementById('secCount');
+
+const money = n => '₹' + Number(n).toLocaleString('en-IN');
+
+/* ================= RENDER GRID ================= */
+function cardHTML(p){
+  const qty = state.cart[p.id] || 0;
+  const ctrl = qty
+    ? `<div class="stepper">
+         <button data-act="dec" data-id="${p.id}" aria-label="Decrease">−</button>
+         <span>${qty}</span>
+         <button data-act="inc" data-id="${p.id}" aria-label="Increase">+</button>
+       </div>`
+    : `<button class="btn-add" data-act="add" data-id="${p.id}">ADD</button>`;
+
+  return `<div class="card">
+    <img src="${p.image}" alt="${p.name}" loading="lazy"
+         onerror="this.onerror=null;this.src='${FALLBACK_IMG}'">
+    <h3>${p.name}</h3>
+    <p>${p.desc}</p>
+    <div class="row">
+      <span class="price">${money(p.price)}</span>
+      ${ctrl}
+    </div>
+  </div>`;
+}
+
+function renderGrid(){
+  const q = state.q.trim().toLowerCase();
+  const list = PRODUCTS.filter(p =>
+    (state.filter === "All" || p.category === state.filter) &&
+    (!q || (p.name + " " + p.desc + " " + p.category).toLowerCase().includes(q))
+  );
+
+  gridEl.innerHTML = list.length
+    ? list.map(cardHTML).join('')
+    : `<div class="empty">😔 No dishes found. Try another search.</div>`;
+
+  secCount.textContent = list.length + " items";
+}
+
+/* ================= CART HELPERS ================= */
+function getCartItems(){
+  return Object.keys(state.cart)
+    .map(id => {
+      const p = PRODUCTS.find(x => x.id === Number(id));
+      return p ? { ...p, qty: state.cart[id] } : null;
+    })
+    .filter(Boolean);
+}
+
+function cartTotal(items){
+  return items.reduce((s,i) => s + i.price * i.qty, 0);
+}
+
+function cartCountNum(items){
+  return items.reduce((s,i) => s + i.qty, 0);
+}
+
+/* ================= RENDER CART ================= */
+function renderCart(){
+  const items = getCartItems();
+  const count = cartCountNum(items);
+  const total = cartTotal(items);
+
+  cartCount.textContent = count;
+  cartCount.style.display = count ? 'inline-block' : 'none';
+
+  /* ---- Order placed screen ---- */
+  if (state.placed){
+    cartBody.innerHTML = `<div class="success">
+      <div class="tick">✓</div>
+      <h3>Order Placed!</h3>
+      <p>Order <b>#${state.placed.id}</b> confirmed.</p>
+      <p>Your ghar jaisa khana is being prepared 🍲</p>
+      <p>Arriving in 15–20 minutes</p>
+      <div class="amt">Total Paid: ${money(state.placed.total)}</div>
+      <button class="btn-primary" id="continueShopping">Continue Shopping</button>
+    </div>`;
+    cartFoot.innerHTML = '';
+    document.getElementById('continueShopping').onclick = () => {
+      state.placed = null;
+      renderCart();
+      closeDrawer();
+    };
+    return;
+  }
+
+  /* ---- Empty cart ---- */
+  if (!items.length){
+    cartBody.innerHTML = `<div class="cart-empty">
+      <div>🛒</div>
+      Your cart is empty.<br>Add some ghar jaisa khana!
+    </div>`;
+    cartFoot.innerHTML = `<button class="btn-checkout" disabled>Checkout</button>`;
+    return;
+  }
+
+  /* ---- Items ---- */
+  cartBody.innerHTML = items.map(i => `
+    <div class="c-item">
+      <img src="${i.image}" alt="${i.name}"
+           onerror="this.onerror=null;this.src='${FALLBACK_IMG}'">
+      <div class="c-info">
+        <div class="c-name">${i.name}</div>
+        <div class="c-price"><b>${money(i.price)}</b> × ${i.qty} = ${money(i.price * i.qty)}</div>
+      </div>
+      <div class="stepper">
+        <button data-act="dec" data-id="${i.id}">−</button>
+        <span>${i.qty}</span>
+        <button data-act="inc" data-id="${i.id}">+</button>
+      </div>
+    </div>
+  `).join('');
+
+  cartFoot.innerHTML = `
+    <div class="tot-row"><span>Total (${count} items)</span><b>${money(total)}</b></div>
+    <button class="btn-checkout" id="checkoutBtn">Checkout • ${money(total)}</button>
+  `;
+
+  document.getElementById('checkoutBtn').onclick = checkout;
+}
+
+/* ================= ACTIONS ================= */
+function addItem(id){
+  state.cart[id] = (state.cart[id] || 0) + 1;
+}
+
+function decItem(id){
+  if (!state.cart[id]) return;
+  state.cart[id] -= 1;
+  if (state.cart[id] <= 0) delete state.cart[id];
+}
+
+function refresh(){
+  renderGrid();
+  renderCart();
+}
+
+function checkout(){
+  const items = getCartItems();
+  if (!items.length) return;
+  const total = cartTotal(items);
+
+  /* Order object (same shape the Express backend accepts) */
+  const order = {
+    items: items.map(i => ({ id: i.id, qty: i.qty })),
+    total: total,
+    customer: { name: "Guest", address: "Home Delivery" }
+  };
+
+  console.log("Order placed:", order);
+
+  state.placed = {
+    id: 'GJK' + Math.floor(100000 + Math.random() * 900000),
+    total: total
+  };
+  state.cart = {};
+  renderGrid();
+  renderCart();
+  toast('🎉 Order placed successfully!');
+}
+
+/* ================= DRAWER ================= */
+function openDrawer(){
+  drawer.classList.add('open');
+  overlay.classList.add('show');
+  drawer.setAttribute('aria-hidden','false');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeDrawer(){
+  if (state.placed) state.placed = null;
+  drawer.classList.remove('open');
+  overlay.classList.remove('show');
+  drawer.setAttribute('aria-hidden','true');
+  document.body.style.overflow = '';
+  renderGrid();
+  renderCart();
+}
+
+/* ================= TOAST ================= */
+let toastTimer;
+function toast(msg){
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove('show'), 1700);
+}
+
+/* ================= EVENTS ================= */
+gridEl.addEventListener('click', e => {
+  const btn = e.target.closest('[data-act]');
+  if (!btn) return;
+  const id = Number(btn.dataset.id);
+  const act = btn.dataset.act;
+  if (act === 'add'){ addItem(id); toast('Added to cart'); }
+  if (act === 'inc'){ addItem(id); }
+  if (act === 'dec'){ decItem(id); }
+  refresh();
+});
+
+cartBody.addEventListener('click', e => {
+  const btn = e.target.closest('[data-act]');
+  if (!btn) return;
+  const id = Number(btn.dataset.id);
+  const act = btn.dataset.act;
+  if (act === 'inc') addItem(id);
+  if (act === 'dec') decItem(id);
+  refresh();
+});
+
+chipsEl.addEventListener('click', e => {
+  const chip = e.target.closest('.chip');
+  if (!chip) return;
+  [...chipsEl.querySelectorAll('.chip')].forEach(c => c.classList.remove('active'));
+  chip.classList.add('active');
+  state.filter = chip.dataset.cat;
+  renderGrid();
+});
+
+searchEl.addEventListener('input', e => {
+  state.q = e.target.value;
+  renderGrid();
+});
+
+cartBtn.addEventListener('click', openDrawer);
+closeCart.addEventListener('click', closeDrawer);
+overlay.addEventListener('click', closeDrawer);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDrawer(); });
+
+/* ================= INIT ================= */
+refresh();
+</script>
+</body>
+</html>
